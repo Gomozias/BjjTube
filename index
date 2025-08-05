@@ -1,0 +1,1375 @@
+<div id="campeonatos" class="page">
+            <section class="page-header">
+                <h1 class="page-title">🏆 Campeonatos</h1>
+                <p class="page-subtitle">Cobertura completa dos principais eventos de Jiu-Jitsu</p>
+            </section>
+            <div style="text-align: center; padding: 4rem; color: #64748b;">
+                <h2>Página em Desenvolvimento</h2>
+                <p>Aqui você encontrará calendário de eventos, resultados históricos, chaveamentos e análises dos principais campeonatos!</p>
+            </div>
+        </div>
+
+        <div id="tecnicas" class="page">
+            <section class="page-header">
+                <h1 class="page-title">🥋 Técnicas</h1>
+                <p class="page-subtitle">Biblioteca completa de técnicas de Jiu-Jitsu</p>
+            </section>
+            <div style="text-align: center; padding: 4rem; color: #64748b;">
+                <h2>Página em Desenvolvimento</h2>
+                <p>Em breve: vídeos explicativos, tutoriais passo a passo e análises técnicas detalhadas!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado da aplicação
+        let currentPage = 'home';
+        let currentArticle = null;
+        let currentNews = null;
+
+        // Navegação entre páginas
+        function navigateTo(page, slug = null) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+
+            // Mostrar página selecionada
+            document.getElementById(page).classList.add('active');
+
+            // Atualizar menu ativo
+            document.querySelectorAll('.nav-menu a').forEach(a => {
+                a.classList.remove('active');
+            });
+
+            // Definir menu ativo baseado na página
+            const menuMap = {
+                'home': 0,
+                'noticias': 1,
+                'artigos': 2,
+                'lutadores': 3,
+                'campeonatos': 4,
+                'tecnicas': 5
+            };
+
+            if (menuMap[page] !== undefined) {
+                const menuItems = document.querySelectorAll('.nav-menu a');
+                if (menuItems[menuMap[page]]) {
+                    menuItems[menuMap[page]].classList.add('active');
+                }                    <article class="content-item" onclick="navigateTo('noticia-single', 'novas-regras')">
+                        <img src="https://via.placeholder.com/280x160/8b0000/ffffff?text=Regras+IBJJF" alt="Regras IBJJF" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">IBJJF</div>
+                            <h3 class="item-title">Novas regras para competições 2025</h3>
+                            <div class="item-date">8 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('noticia-single', 'nova-academia')">
+                        <img src="https://via.placeholder.com/280x160/660000/ffffff?text=Academia+SP" alt="Academia SP" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Academias</div>
+                            <h3 class="item-title">Nova academia abre em São Paulo</h3>
+                            <div class="item-date">7 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Seção de Mais Artigos -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">📖 Artigos em Destaque</h2>
+                    <a onclick="navigateTo('artigos')" class="view-all">Ver todos →</a>
+                </div>
+                <div class="content-grid">
+                    <article class="content-item" onclick="navigateTo('artigo-single', 'berimbolo-guia')">
+                        <img src="https://via.placeholder.com/280x160/1a1a1a/ffffff?text=Berimbolo" alt="Berimbolo" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Técnicas</div>
+                            <h3 class="item-title">Berimbolo: Guia Completo da Técnica</h3>
+                            <div class="item-date">6 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('artigo-single', 'evolucao-bjj')">
+                        <img src="https://via.placeholder.com/280x160/2d2d2d/ffffff?text=Evolucao+BJJ" alt="Evolução BJJ" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">História</div>
+                            <h3 class="item-title">A Evolução do Jiu-Jitsu nos Últimos 20 Anos</h3>
+                            <div class="item-date">5 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('artigo-single', 'guarda-efetiva')">
+                        <img src="https://via.placeholder.com/280x160/b50000/ffffff?text=Guarda" alt="Guarda" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Estratégia</div>
+                            <h3 class="item-title">Como Desenvolver um Jogo de Guarda Efetivo</h3>
+                            <div class="item-date">4 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('artigo-single', 'nutricao-bjj')">
+                        <img src="https://via.placeholder.com/280x160/d32f2f/ffffff?text=Nutricao" alt="Nutrição" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Nutrição</div>
+                            <h3 class="item-title">Alimentação Ideal para Competidores</h3>
+                            <div class="item-date">3 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <!-- PÁGINA LISTA DE NOTÍCIAS -->
+        <div id="noticias" class="page">
+            <section class="page-header">
+                <h1 class="page-title">📰 Notícias de Jiu-Jitsu</h1>
+                <p class="page-subtitle">Últimas notícias, resultados de campeonatos e novidades do mundo do BJJ em tempo real</p>
+            </section>
+
+            <!-- Breaking News -->
+            <section class="breaking-news" onclick="navigateTo('noticia-single', 'buchecha-aposentadoria')">
+                <div class="breaking-label">🔴 ÚLTIMA HORA</div>
+                <h2 class="breaking-title">Buchecha anuncia aposentadoria das competições após 15 anos de carreira</h2>
+                <div class="breaking-time">Há 2 horas</div>
+            </section>
+
+            <!-- Filtros -->
+            <section class="filters-section">
+                <div class="filters-grid">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Buscar notícias..." id="searchInput">
+                    </div>
+                    
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">Todas as Categorias</option>
+                        <option value="campeonatos">Campeonatos</option>
+                        <option value="ibjjf">IBJJF</option>
+                        <option value="adcc">ADCC</option>
+                        <option value="transferencias">Transferências</option>
+                        <option value="academias">Academias</option>
+                    </select>
+                    
+                    <select class="sort-select" id="sortSelect">
+                        <option value="newest">Mais Recentes</option>
+                        <option value="oldest">Mais Antigas</option>
+                        <option value="popular">Mais Populares</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Grid de Notícias -->
+            <section class="news-grid">
+                <article class="news-card" onclick="navigateTo('noticia-single', 'mundial-2024')">
+                    <img src="https://via.placeholder.com/400x200/b50000/ffffff?text=Mundial+2024" alt="Mundial 2024" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">Campeonatos</span>
+                        <h3 class="news-title">Mundial de Jiu-Jitsu 2024: Resultados Completos</h3>
+                        <p class="news-excerpt">Cobertura completa do maior evento de Jiu-Jitsu do ano com resultados de todas as categorias e análises técnicas.</p>
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <span>📅</span>
+                                <span>15 de dezembro, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" onclick="navigateTo('noticia-single', 'brasileiro-2025')">
+                    <img src="https://via.placeholder.com/400x200/d32f2f/ffffff?text=Brasileiro+2025" alt="Brasileiro 2025" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">IBJJF</span>
+                        <h3 class="news-title">Brasileiro 2025: Datas Confirmadas</h3>
+                        <p class="news-excerpt">IBJJF anuncia calendário oficial com mudanças importantes nas regras de peso e novas categorias.</p>
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <span>📅</span>
+                                <span>12 de dezembro, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" onclick="navigateTo('noticia-single', 'transferencia-atleta')">
+                    <img src="https://via.placeholder.com/400x200/8b0000/ffffff?text=Transferencia" alt="Transferência" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">Transferências</span>
+                        <h3 class="news-title">Campeão Mundial Muda de Equipe</h3>
+                        <p class="news-excerpt">Uma das maiores transferências do ano promete mudanças na estratégia competitiva para 2025.</p>
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <span>📅</span>
+                                <span>10 de dezembro, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" onclick="navigateTo('noticia-single', 'novas-regras')">
+                    <img src="https://via.placeholder.com/400x200/660000/ffffff?text=Regras+2025" alt="Regras 2025" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">IBJJF</span>
+                        <h3 class="news-title">Novas Regras para 2025</h3>
+                        <p class="news-excerpt">Federação implementa diretrizes para uniformes, tempo de luta e critérios de pontuação.</p>
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <span>📅</span>
+                                <span>8 de dezembro, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </div>
+
+        <!-- PÁGINA LISTA DE ARTIGOS -->
+        <div id="artigos" class="page">
+            <section class="page-header">
+                <h1 class="page-title">📖 Artigos de Jiu-Jitsu</h1>
+                <p class="page-subtitle">Técnicas detalhadas, análises táticas, estratégias de treino e insights profundos sobre o mundo do BJJ</p>
+            </section>
+
+            <!-- Filtros -->
+            <section class="filters-section">
+                <div class="filters-grid">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Buscar artigos...">
+                    </div>
+                    
+                    <select class="filter-select">
+                        <option value="">Todas as Categorias</option>
+                        <option value="tecnicas">Técnicas</option>
+                        <option value="estrategia">Estratégia</option>
+                        <option value="historia">História</option>
+                        <option value="treino">Treinamento</option>
+                        <option value="nutricao">Nutrição</option>
+                    </select>
+                    
+                    <select class="sort-select">
+                        <option value="newest">Mais Recentes</option>
+                        <option value="oldest">Mais Antigos</option>
+                        <option value="popular">Mais Populares</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Grid de Artigos -->
+            <section class="articles-grid">
+                <article class="article-card" onclick="navigateTo('artigo-single', 'berimbolo-guia')">
+                    <img src="https://via.placeholder.com/400x200/b50000/ffffff?text=Berimbolo" alt="Berimbolo" class="article-image">
+                    <div class="article-content">
+                        <span class="article-category">Técnicas</span>
+                        <h3 class="article-title">Berimbolo: Guia Completo da Técnica Mais Revolucionária</h3>
+                        <p class="article-excerpt">Análise profunda da técnica que mudou o jogo de guarda no Jiu-Jitsu moderno, desde os fundamentos até variações avançadas.</p>
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <span>📅</span>
+                                <span>15 de dezembro, 2024</span>
+                            </div>
+                            <div class="article-reading-time">
+                                <span>⏱️</span>
+                                <span>8 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="article-card" onclick="navigateTo('artigo-single', 'evolucao-bjj')">
+                    <img src="https://via.placeholder.com/400x200/d32f2f/ffffff?text=Evolucao" alt="Evolução" class="article-image">
+                    <div class="article-content">
+                        <span class="article-category">História</span>
+                        <h3 class="article-title">A Evolução do Jiu-Jitsu nos Últimos 20 Anos</h3>
+                        <p class="article-excerpt">Como o BJJ evoluiu desde os primeiros UFCs até hoje. Mudanças nas técnicas, regras e mentalidade dos competidores.</p>
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <span>📅</span>
+                                <span>12 de dezembro, 2024</span>
+                            </div>
+                            <div class="article-reading-time">
+                                <span>⏱️</span>
+                                <span>12 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="article-card" onclick="navigateTo('artigo-single', 'guarda-efetiva')">
+                    <img src="https://via.placeholder.com/400x200/8b0000/ffffff?text=Guarda" alt="Guarda" class="article-image">
+                    <div class="article-content">
+                        <span class="article-category">Estratégia</span>
+                        <h3 class="article-title">Como Desenvolver um Jogo de Guarda Efetivo</h3>
+                        <p class="article-excerpt">Estratégias fundamentais para construir um jogo de guarda sólido com conceitos e transições essenciais.</p>
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <span>📅</span>
+                                <span>10 de dezembro, 2024</span>
+                            </div>
+                            <div class="article-reading-time">
+                                <span>⏱️</span>
+                                <span>6 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="article-card" onclick="navigateTo('artigo-single', 'nutricao-bjj')">
+                    <img src="https://via.placeholder.com/400x200/660000/ffffff?text=Nutricao" alt="Nutrição" class="article-image">
+                    <div class="article-content">
+                        <span class="article-category">Nutrição</span>
+                        <h3 class="article-title">Alimentação Ideal para Competidores de BJJ</h3>
+                        <p class="article-excerpt">Guia completo de nutrição esportiva específica para Jiu-Jitsu com dicas de periodização e recuperação.</p>
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <span>📅</span>
+                                <span>8 de dezembro, 2024</span>
+                            </div>
+                            <div class="article-reading-time">
+                                <span>⏱️</span>
+                                <span>10 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </div>
+
+        <!-- PÁGINA NOTÍCIA INDIVIDUAL -->
+        <div id="noticia-single" class="page">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <a onclick="navigateTo('home')">Início</a> > <a onclick="navigateTo('noticias')">Notícias</a> > <span>Mundial de Jiu-Jitsu 2024</span>
+            </nav>
+
+            <!-- Header -->
+            <header class="single-header">
+                <span class="single-category">Campeonatos</span>
+                <h1 class="single-title">Mundial de Jiu-Jitsu 2024: Resultados Completos e Análise dos Principais Confrontos</h1>
+                <p class="single-subtitle">Cobertura completa do maior evento de Jiu-Jitsu do ano com resultados de todas as categorias, análises técnicas e entrevistas exclusivas com os campeões mundiais.</p>
+                
+                <div class="single-meta">
+                    <div class="meta-left">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>15 de dezembro, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>✍️</span>
+                            <span>Redação BJJTube</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>8 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Imagem Destacada -->
+            <img src="https://via.placeholder.com/800x400/b50000/ffffff?text=Mundial+Jiu-Jitsu+2024" alt="Mundial de Jiu-Jitsu 2024" class="featured-image">
+
+            <!-- Conteúdo -->
+            <article class="single-content">
+                <p>O Mundial de Jiu-Jitsu 2024 chegou ao fim com disputas memoráveis e performances impressionantes que marcaram mais uma edição histórica do maior evento do esporte. Realizado na California, Estados Unidos, o campeonato reuniu os melhores atletas do planeta em cinco dias intensos de competição.</p>
+
+                <h2>Principais Resultados</h2>
+                
+                <p>Entre os destaques da competição, <strong>Marcus Almeida (Buchecha)</strong> conquistou seu quarto título consecutivo no absoluto, consolidando sua posição como um dos maiores nomes da história do esporte. A final foi decidida nos detalhes, com Buchecha aplicando uma chave de braço no último minuto da luta.</p>
+
+                <div class="highlight-box">
+                    <h3>🏆 Campeões por Categoria - Masculino Adulto</h3>
+                    <ul>
+                        <li><strong>Pena:</strong> João Silva (Gracie Barra)</li>
+                        <li><strong>Pluma:</strong> Pedro Santos (Alliance)</li>
+                        <li><strong>Leve:</strong> Carlos Oliveira (Atos)</li>
+                        <li><strong>Meio-médio:</strong> Rafael Costa (Unity)</li>
+                        <li><strong>Médio:</strong> Anderson Lima (CheckMat)</li>
+                        <li><strong>Meio-pesado:</strong> Felipe Torres (GFTeam)</li>
+                        <li><strong>Pesado:</strong> Rodrigo Ferreira (Ribeiro JJ)</li>
+                        <li><strong>Super-pesado:</strong> Marcus Almeida (Alliance)</li>
+                        <li><strong>Absoluto:</strong> Marcus Almeida (Alliance)</li>
+                    </ul>
+                </div>
+
+                <h2>Análise Técnica das Finais</h2>
+                
+                <p>As finais deste ano mostraram uma evolução clara no nível técnico dos competidores. Observamos uma maior variedade de guardas sendo utilizadas, com destaque para a guarda de lapela e as transições para leg locks.</p>
+
+                <blockquote>
+                    "Este foi o Mundial com o nível técnico mais alto que já presenciei. A evolução do Jiu-Jitsu está acontecendo de forma acelerada." - Fábio Gurgel, técnico da Alliance
+                </blockquote>
+
+                <p>No feminino, <strong>Beatriz Silva</strong> surpreendeu ao conquistar seu primeiro título mundial no peso pena, derrotando a atual campeã por 2-0 em uma luta extremamente técnica.</p>
+
+                <h2>Próximos Passos</h2>
+                
+                <p>Com o Mundial 2024 encerrado, os atletas já voltam suas atenções para o calendário de 2025, que promete grandes novidades com mudanças nas regras anunciadas pela IBJJF.</p>
+            </article>
+        </div>
+
+        <!-- PÁGINA ARTIGO INDIVIDUAL -->
+        <div id="artigo-single" class="page">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <a onclick="navigateTo('home')">Início</a> > <a onclick="navigateTo('artigos')">Artigos</a> > <span>Berimbolo</span>
+            </nav>
+
+            <!-- Header -->
+            <header class="single-header">
+                <span class="single-category">Técnicas</span>
+                <h1 class="single-title">Berimbolo: Guia Completo da Técnica Mais Revolucionária do BJJ</h1>
+                <p class="single-subtitle">Uma análise profunda da técnica que mudou o jogo de guarda no Jiu-Jitsu moderno. Desde os fundamentos até as variações mais avançadas usadas pelos campeões mundiais.</p>
+                
+                <div class="single-meta">
+                    <div class="meta-left">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>15 de dezembro, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>✍️</span>
+                            <span>Prof. Carlos Mendes</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>12 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Imagem Destacada -->
+            <img src="https://via.placeholder.com/800x400/b50000/ffffff?text=Berimbolo+Jiu-Jitsu" alt="Berimbolo no Jiu-Jitsu" class="featured-image">
+
+            <!-- Conteúdo -->
+            <article class="single-content">
+                <p>O <strong>Berimbolo</strong> revolucionou o Jiu-Jitsu moderno de uma forma que poucos movimentos conseguiram. Esta técnica, popularizada pelos irmãos Mendes na última década, transformou completamente a abordagem do jogo de guarda.</p>
+
+                <h2>Origem e História do Berimbolo</h2>
+                
+                <p>O Berimbolo não surgiu do nada. Suas raízes podem ser traçadas até os primeiros experimentos com a guarda de lapela, mas foi com <strong>Rafael e Guilherme Mendes</strong> que a técnica ganhou refinamento e notoriedade mundial.</p>
+
+                <div class="highlight-box">
+                    <h3>💡 Curiosidade Histórica</h3>
+                    <p>O nome "Berimbolo" vem do instrumento musical berimbau, usado na capoeira. A associação foi feita devido ao movimento circular característico da técnica.</p>
+                </div>
+
+                <h2>Fundamentos da Técnica</h2>
+                
+                <p>Para entender o Berimbolo, é essencial compreender seus fundamentos básicos:</p>
+
+                <ul>
+                    <li><strong>Controle de lapela:</strong> A base de tudo é o grip na lapela do oponente</li>
+                    <li><strong>Desequilíbrio lateral:</strong> Tirar o oponente do centro de gravidade</li>
+                    <li><strong>Inversão:</strong> Usar o próprio corpo como alavanca</li>
+                    <li><strong>Timing:</strong> Execução no momento exato de desequilíbrio</li>
+                </ul>
+
+                <h2>Execução Passo a Passo</h2>
+                
+                <p>Vamos detalhar a execução clássica do Berimbolo:</p>
+
+                <ol>
+                    <li><strong>Quebra da Postura:</strong> Quebre a postura do oponente puxando-o para frente</li>
+                    <li><strong>Abertura da Guarda:</strong> Abra sua guarda e busque o controle da lapela</li>
+                    <li><strong>Posicionamento do Pé:</strong> Coloque seu pé no quadril do oponente</li>
+                    <li><strong>Inversão Inicial:</strong> Comece a inversão rolando sobre seu ombro</li>
+                    <li><strong>Gancho da Perna:</strong> Use sua perna para "pescar" a perna do oponente</li>
+                    <li><strong>Finalização:</strong> Complete chegando às costas do oponente</li>
+                </ol>
+
+                <blockquote>
+                    "O segredo do Berimbolo não está na força, mas na sincronização perfeita entre o controle da lapela e o movimento de inversão." - Rafael Mendes
+                </blockquote>
+
+                <h2>Conclusão</h2>
+                
+                <p>O Berimbolo representa mais do que uma simples técnica – é um símbolo da evolução constante do Jiu-Jitsu. Sua incorporação ao arsenal de qualquer praticante pode abrir novas possibilidades de jogo.</p>
+
+                <p>Lembre-se: o domínio do Berimbolo não acontece da noite para o dia. É necessário dedicação, prática constante e paciência para desenvolver a coordenação necessária.</p>
+            </article>
+        </div>
+
+        <!-- PÁGINAS PLACEHOLDER -->
+        <div id="lutadores" class="page">
+            <section class="page-header">
+                <h1 class="page-title">🥋 Lutadores</h1>
+                <p class="page-subtitle">Perfis completos dos maiores nomes do Jiu-Jitsu mundial</p>
+            </section>
+            <div style="text-align: center; padding: 4rem; color: #64748b;">
+                <h2>Página em Desenvolvimento</h2>
+                <p>Em breve você encontrará aqui os perfis completos dos lutadores, históricos de lutas, estatísticas e muito mais!</p>
+            </div>
+        </div>
+
+        <div id="campeonatos" class="page">
+            <section class="page-header">
+                <h1 class="page-title">🏆 Campeonatos</h1>
+                <p class="page-subtitle">Cobertura completa dos principais eventos de Jiu-Jitsu</p>
+            </section>
+            <div style="text-align: center; padding: 4rem; color: #64748b;">
+                <h2>Página em Desenvolvimento</h2>
+                <p>Aqui você encontrará calendário de eventos, resultados históricos, ch<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiu Jitsu | Históricos de Lutadores, Lutas e Campeonatos da IBJJF e ADCC | Técnicas de Jiu-Jitsu</title>
+    <meta name="description" content="O maior portal de Jiu-Jitsu do Brasil. Históricos completos de lutadores, cobertura de campeonatos IBJJF e ADCC, técnicas e notícias atualizadas.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+        
+        /* Header e Navegação */
+        .header {
+            background: #1a1a1a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            background: #b50000;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #b50000;
+        }
+        
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Páginas */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Homepage Styles */
+        .hero-section {
+            background: white;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .hero-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+        
+        .hero-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-content {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .featured-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .featured-item:hover {
+            transform: translateY(-4px);
+        }
+        
+        .featured-main {
+            height: 300px;
+        }
+        
+        .featured-secondary {
+            height: 140px;
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, #b50000, #d32f2f);
+        }
+        
+        .item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .item-category {
+            font-size: 0.75rem;
+            color: #b50000;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-main .item-title {
+            font-size: 1.4rem;
+        }
+        
+        .item-date {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .content-section {
+            background: white;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #b50000 0%, #8b0000 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .view-all {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+        
+        .view-all:hover {
+            opacity: 1;
+        }
+        
+        .content-grid {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .content-item {
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        
+        .content-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .item-image-small {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #64748b, #475569);
+        }
+        
+        .item-content {
+            padding: 1rem;
+        }
+        
+        .item-content .item-category {
+            color: #b50000;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-content .item-title {
+            color: #1a1a1a;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .item-content .item-date {
+            color: #64748b;
+        }
+        
+        /* Lista Pages Styles */
+        .page-header {
+            background: linear-gradient(135deg, #b50000 0%, #8b0000 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #b50000;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+        
+        .filter-select, .sort-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .articles-grid, .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .article-card, .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .article-card:hover, .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .article-image, .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #b50000, #d32f2f);
+        }
+        
+        .article-content, .news-content {
+            padding: 1.5rem;
+        }
+        
+        .article-category, .news-category {
+            display: inline-block;
+            background: #b50000;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .article-title, .news-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        
+        .article-excerpt, .news-excerpt {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-meta, .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .article-date, .news-date,
+        .article-reading-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Breaking News */
+        .breaking-news {
+            background: linear-gradient(135deg, #d32f2f 0%, #b50000 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(181, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .breaking-news:hover {
+            transform: translateY(-2px);
+        }
+        
+        .breaking-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .breaking-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .breaking-time {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Breadcrumbs */
+        .breadcrumbs {
+            padding: 1.5rem 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumbs a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .breadcrumbs a:hover {
+            color: #b50000;
+        }
+        
+        /* Single Article/News Styles */
+        .single-header {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem 3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .single-category {
+            display: inline-block;
+            background: #b50000;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        
+        .single-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .single-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+        
+        .single-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .meta-left {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .single-content {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .single-content h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #b50000;
+        }
+        
+        .single-content h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .single-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .single-content blockquote {
+            background: #f8fafc;
+            border-left: 4px solid #b50000;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #b50000 0%, #8b0000 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .articles-grid, .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1a1a1a;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            
+            .articles-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .single-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .single-title {
+                font-size: 2rem;
+            }
+            
+            .single-content {
+                padding: 2rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .featured-image {
+                height: 250px;
+            }
+            
+            .meta-left {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* URL Display */
+        .url-display {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- URL Display -->
+    <div class="url-display" id="urlDisplay">bjjtube.com.br</div>
+
+    <!-- Header com Navegação -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">BJJTube</div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a onclick="navigateTo('home')" class="active">Início</a></li>
+                    <li><a onclick="navigateTo('noticias')">Notícias</a></li>
+                    <li><a onclick="navigateTo('artigos')">Artigos</a></li>
+                    <li><a onclick="navigateTo('lutadores')">Lutadores</a></li>
+                    <li><a onclick="navigateTo('campeonatos')">Campeonatos</a></li>
+                    <li><a onclick="navigateTo('tecnicas')">Técnicas</a></li>
+                    <li><a href="javascript:void(0)" onclick="showToast('Redirecionando para plataforma...', 'info')">Plataforma</a></li>
+                </ul>
+                <div class="mobile-menu" onclick="toggleMobileMenu()">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PÁGINA HOME -->
+        <div id="home" class="page active">
+            <!-- Bloco Principal de Destaque -->
+            <section class="hero-section">
+                <div class="hero-header">
+                    <h2>🔥 Destaques da Semana</h2>
+                    <p>As principais notícias e artigos sobre Jiu-Jitsu</p>
+                </div>
+                <div class="hero-content">
+                    <!-- Item Principal -->
+                    <article class="featured-item featured-main" onclick="navigateTo('noticia-single', 'mundial-2024-resultados')">
+                        <img src="https://via.placeholder.com/600x300/b50000/ffffff?text=Mundial+2024" alt="Mundial 2024" class="item-image">
+                        <div class="item-overlay">
+                            <div class="item-category">Campeonatos</div>
+                            <h3 class="item-title">Mundial de Jiu-Jitsu 2024: Resultados Completos e Destaques</h3>
+                            <div class="item-date">15 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <!-- Items Secundários -->
+                    <div>
+                        <article class="featured-item featured-secondary" onclick="navigateTo('artigo-single', 'berimbolo-guia')">
+                            <img src="https://via.placeholder.com/300x140/d32f2f/ffffff?text=Berimbolo" alt="Berimbolo" class="item-image">
+                            <div class="item-overlay">
+                                <div class="item-category">Técnicas</div>
+                                <h3 class="item-title">Berimbolo: Guia Completo da Técnica</h3>
+                                <div class="item-date">14 de dezembro</div>
+                            </div>
+                        </article>
+                        
+                        <article class="featured-item featured-secondary" style="margin-top: 1rem;" onclick="navigateTo('noticia-single', 'buchecha-aposentadoria')">
+                            <img src="https://via.placeholder.com/300x140/8b0000/ffffff?text=Buchecha" alt="Buchecha" class="item-image">
+                            <div class="item-overlay">
+                                <div class="item-category">Lutadores</div>
+                                <h3 class="item-title">Buchecha Anuncia Aposentadoria</h3>
+                                <div class="item-date">13 de dezembro</div>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- Terceira Coluna -->
+                    <div>
+                        <article class="featured-item featured-secondary" onclick="navigateTo('noticia-single', 'adcc-2024')">
+                            <img src="https://via.placeholder.com/300x140/660000/ffffff?text=ADCC+2024" alt="ADCC 2024" class="item-image">
+                            <div class="item-overlay">
+                                <div class="item-category">ADCC</div>
+                                <h3 class="item-title">ADCC 2024: Análise dos Confrontos</h3>
+                                <div class="item-date">12 de dezembro</div>
+                            </div>
+                        </article>
+                        
+                        <article class="featured-item featured-secondary" style="margin-top: 1rem;" onclick="navigateTo('artigo-single', 'pressao-jiu-jitsu')">
+                            <img src="https://via.placeholder.com/300x140/1a1a1a/ffffff?text=Pressao+BJJ" alt="Pressão BJJ" class="item-image">
+                            <div class="item-overlay">
+                                <div class="item-category">Treinamento</div>
+                                <h3 class="item-title">Como Melhorar sua Pressão</h3>
+                                <div class="item-date">11 de dezembro</div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção de Mais Notícias -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">📰 Últimas Notícias</h2>
+                    <a onclick="navigateTo('noticias')" class="view-all">Ver todas →</a>
+                </div>
+                <div class="content-grid">
+                    <article class="content-item" onclick="navigateTo('noticia-single', 'brasileiro-2025')">
+                        <img src="https://via.placeholder.com/280x160/b50000/ffffff?text=Brasileiro+2025" alt="Brasileiro 2025" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Campeonatos</div>
+                            <h3 class="item-title">Brasileiro de Jiu-Jitsu define datas para 2025</h3>
+                            <div class="item-date">10 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('noticia-single', 'transferencia-atleta')">
+                        <img src="https://via.placeholder.com/280x160/d32f2f/ffffff?text=Transferencia" alt="Transferência" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">Transferências</div>
+                            <h3 class="item-title">Atleta muda de equipe após Mundial</h3>
+                            <div class="item-date">9 de dezembro, 2024</div>
+                        </div>
+                    </article>
+                    
+                    <article class="content-item" onclick="navigateTo('noticia-single', 'novas-regras')">
+                        <img src="https://via.placeholder.com/280x160/8b0000/ffffff?text=Regras+IBJJF" alt="Regras IBJJF" class="item-image-small">
+                        <div class="item-content">
+                            <div class="item-category">IBJJF</div>
+                            <h3 class="item-title">Novas regras para competições 2025</h3>
+                            <div class="item-date">8 de dezembro, 2024</div>
+                        </div>
+                    </article
