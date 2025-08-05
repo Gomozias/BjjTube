@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artigos de Jiu-Jitsu | Técnicas, Estratégias e Análises | BJJTube</title>
+    <meta name="description" content="Artigos completos sobre Jiu-Jitsu: técnicas detalhadas, análises de lutas, estratégias de treino e desenvolvimento no BJJ.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+        
+        /* Header */
+        .header {
+            background: #1a1a1a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            background: #b50000;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #b50000;
+        }
+        
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #b50000 0%, #8b0000 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        /* Filtros */
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #b50000;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #b50000;
+        }
+        
+        .sort-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+        
+        /* Grid de Artigos */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #b50000, #d32f2f);
+        }
+        
+        .article-content {
+            padding: 1.5rem;
+        }
+        
+        .article-category {
+            display: inline-block;
+            background: #b50000;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        
+        .article-excerpt {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .article-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .article-reading-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Paginação */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        
+        .pagination-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .pagination-btn:hover {
+            border-color: #b50000;
+            color: #b50000;
+        }
+        
+        .pagination-btn.active {
+            background: #b50000;
+            border-color: #b50000;
+            color: white;
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1a1a1a;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+        
+        /* Estados de Loading */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">BJJTube</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/noticias">Notícias</a></li>
+                    <li><a href="/artigos" class="active">Artigos</a></li>
+                    <li><a href="/lutadores">Lutadores</a></li>
+                    <li><a href="/campeonatos">Campeonatos</a></li>
+                    <li><a href="/tecnicas">Técnicas</a></li>
+                    <li><a href="https://app.bjjtube.com.br" target="_blank">Plataforma</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">📖 Artigos de Jiu-Jitsu</h1>
+            <p class="page-subtitle">Técnicas detalhadas, análises táticas, estratégias de treino e insights profundos sobre o mundo do BJJ</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Filtros -->
+        <section class="filters-section">
+            <div class="filters-grid">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Buscar artigos..." id="searchInput">
+                </div>
+                
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">Todas as Categorias</option>
+                    <option value="tecnicas">Técnicas</option>
+                    <option value="estrategia">Estratégia</option>
+                    <option value="historia">História</option>
+                    <option value="treino">Treinamento</option>
+                    <option value="nutricao">Nutrição</option>
+                    <option value="mentalidade">Mentalidade</option>
+                </select>
+                
+                <select class="sort-select" id="sortSelect">
+                    <option value="newest">Mais Recentes</option>
+                    <option value="oldest">Mais Antigos</option>
+                    <option value="popular">Mais Populares</option>
+                    <option value="alphabetical">A-Z</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Grid de Artigos -->
+        <section class="articles-grid" id="articlesGrid">
+            <!-- Artigo 1 -->
+            <article class="article-card" onclick="openArticle('berimbolo-guia-completo')">
+                <img src="https://via.placeholder.com/400x200/b50000/ffffff?text=Berimbolo+Guia" alt="Berimbolo Guia Completo" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Técnicas</span>
+                    <h3 class="article-title">Berimbolo: Guia Completo da Técnica Mais Revolucionária do BJJ</h3>
+                    <p class="article-excerpt">Uma análise profunda da técnica que mudou o jogo de guarda no Jiu-Jitsu moderno. Desde os fundamentos até as variações mais avançadas usadas pelos campeões mundiais.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>15 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>8 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 2 -->
+            <article class="article-card" onclick="openArticle('evolucao-jiu-jitsu')">
+                <img src="https://via.placeholder.com/400x200/d32f2f/ffffff?text=Evolucao+BJJ" alt="Evolução do Jiu-Jitsu" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">História</span>
+                    <h3 class="article-title">A Evolução do Jiu-Jitsu nos Últimos 20 Anos</h3>
+                    <p class="article-excerpt">Como o BJJ evoluiu desde os primeiros UFCs até os dias atuais. Mudanças nas técnicas, regras e na mentalidade dos competidores que moldaram o esporte.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>12 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>12 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 3 -->
+            <article class="article-card" onclick="openArticle('guarda-efetiva')">
+                <img src="https://via.placeholder.com/400x200/8b0000/ffffff?text=Jogo+Guarda" alt="Jogo de Guarda" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Estratégia</span>
+                    <h3 class="article-title">Como Desenvolver um Jogo de Guarda Efetivo</h3>
+                    <p class="article-excerpt">Estratégias fundamentais para construir um jogo de guarda sólido. Conceitos, transições e combinações que todo praticante deve dominar.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>10 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>6 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 4 -->
+            <article class="article-card" onclick="openArticle('nutricao-competidores')">
+                <img src="https://via.placeholder.com/400x200/660000/ffffff?text=Nutricao+BJJ" alt="Nutrição BJJ" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Nutrição</span>
+                    <h3 class="article-title">Alimentação Ideal para Competidores de BJJ</h3>
+                    <p class="article-excerpt">Guia completo de nutrição esportiva específica para praticantes de Jiu-Jitsu. Dicas de periodização, corte de peso e recuperação através da alimentação.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>8 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>10 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 5 -->
+            <article class="article-card" onclick="openArticle('mentalidade-competitiva')">
+                <img src="https://via.placeholder.com/400x200/1a1a1a/ffffff?text=Mentalidade+BJJ" alt="Mentalidade Competitiva" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Mentalidade</span>
+                    <h3 class="article-title">Desenvolvendo a Mentalidade Competitiva no BJJ</h3>
+                    <p class="article-excerpt">Aspectos psicológicos da competição em Jiu-Jitsu. Como controlar a ansiedade, manter o foco e desenvolver a confiança necessária para competir em alto nível.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>5 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>7 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 6 -->
+            <article class="article-card" onclick="openArticle('pressao-jiu-jitsu')">
+                <img src="https://via.placeholder.com/400x200/2d2d2d/ffffff?text=Pressao+BJJ" alt="Pressão no BJJ" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Técnicas</span>
+                    <h3 class="article-title">Como Melhorar sua Pressão no Jiu-Jitsu</h3>
+                    <p class="article-excerpt">Técnicas e conceitos fundamentais para desenvolver uma pressão efetiva. Posicionamento, distribuição de peso e timing para controlar o oponente.</p>
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <span>📅</span>
+                            <span>3 de dezembro, 2024</span>
+                        </div>
+                        <div class="article-reading-time">
+                            <span>⏱️</span>
+                            <span>5 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Paginação -->
+        <section class="pagination">
+            <button class="pagination-btn" onclick="changePage(-1)" id="prevBtn">← Anterior</button>
+            <button class="pagination-btn active" onclick="goToPage(1)">1</button>
+            <button class="pagination-btn" onclick="goToPage(2)">2</button>
+            <button class="pagination-btn" onclick="goToPage(3)">3</button>
+            <button class="pagination-btn" onclick="changePage(1)" id="nextBtn">Próxima →</button>
+        </section>
+    </div>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Variáveis globais
+        let currentPage = 1;
+        let filteredArticles = [];
+
+        // Função para abrir artigo
+        function openArticle(slug) {
+            window.location.href = `/artigo/${slug}`;
+        }
+
+        // Função de busca
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filterArticles();
+        });
+
+        // Filtro por categoria
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            filterArticles();
+        });
+
+        // Ordenação
+        document.getElementById('sortSelect').addEventListener('change', function() {
+            sortArticles();
+        });
+
+        // Filtrar artigos
+        function filterArticles() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const articles = document.querySelectorAll('.article-card');
+            
+            articles.forEach(article => {
+                const title = article.querySelector('.article-title').textContent.toLowerCase();
+                const excerpt = article.querySelector('.article-excerpt').textContent.toLowerCase();
+                const articleCategory = article.querySelector('.article-category').textContent.toLowerCase();
+                
+                const matchesSearch = title.includes(searchTerm) || excerpt.includes(searchTerm);
+                const matchesCategory = !category || articleCategory.includes(category);
+                
+                if (matchesSearch && matchesCategory) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+
+        // Ordenar artigos
+        function sortArticles() {
+            const sortBy = document.getElementById('sortSelect').value;
+            const grid = document.getElementById('articlesGrid');
+            const articles = Array.from(grid.children);
+            
+            articles.sort((a, b) => {
+                switch(sortBy) {
+                    case 'newest':
+                        return new Date(b.querySelector('.article-date span:last-child').textContent) - 
+                               new Date(a.querySelector('.article-date span:last-child').textContent);
+                    case 'oldest':
+                        return new Date(a.querySelector('.article-date span:last-child').textContent) - 
+                               new Date(b.querySelector('.article-date span:last-child').textContent);
+                    case 'alphabetical':
+                        return a.querySelector('.article-title').textContent.localeCompare(
+                               b.querySelector('.article-title').textContent);
+                    default:
+                        return 0;
+                }
+            });
+            
+            articles.forEach(article => grid.appendChild(article));
+        }
+
+        // Paginação
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            if (newPage >= 1 && newPage <= 3) {
+                goToPage(newPage);
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.pagination-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.querySelector(`.pagination-btn:nth-child(${page + 1})`).classList.add('active');
+            
+            // Simular carregamento de nova página
+            const grid = document.getElementById('articlesGrid');
+            grid.classList.add('loading');
+            
+            setTimeout(() => {
+                grid.classList.remove('loading');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Analytics tracking
+        function trackArticleClick(articleTitle) {
+            console.log(`Artigo clicado: ${articleTitle}`);
+            // Integração com Google Analytics aqui
+        }
+
+        // Adicionar listeners de tracking
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.article-title').textContent;
+                trackArticleClick(title);
+            });
+        });
+    </script>
+</body>
+</html>
